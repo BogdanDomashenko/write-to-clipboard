@@ -1,0 +1,93 @@
+# ✍️ Write to Clipboard
+
+**Write to Clipboard** is a lightweight, stylish web utility that allows users to copy content to the clipboard in multiple formats—including plain text, HTML, RTF, and JSON. Built with Tailwind CSS and vanilla JavaScript, it provides a clean UI and smooth UX for developers and non-tech users alike.
+
+---
+
+## 🌟 Features
+
+- ✅ Supports multiple formats: `text/plain`, `text/html`, `application/rtf`, `application/json`
+- 🎨 Elegant design using Tailwind CSS
+- ⚡ Instant copy with animated success toast
+- 🔒 Handles copy errors and timeouts gracefully
+
+---
+
+## 🚀 Getting Started
+
+### 🔧 Prerequisites
+
+No installation required—just open in your browser.
+
+### 📂 Usage
+
+1. Open the `index.html` file in any modern desktop browser.
+2. Choose a clipboard format from the dropdown menu.
+3. Paste or type your content into the data field.
+4. Click **"Copy to Clipboard"**.
+5. If successful, a toast message will confirm the copy.
+
+---
+
+## 🛠 Built With
+
+- **HTML5**
+- **Tailwind CSS**
+- **Font Awesome** (for icons)
+- **Vanilla JavaScript**
+
+---
+
+## 🌐 Supported Browsers
+
+Clipboard functionality is implemented using `document.execCommand('copy')`, which is widely supported but limited in some browsers.
+
+| Browser         | Supports Rich Formats (HTML, RTF, JSON) | Notes                                                     |
+| --------------- | --------------------------------------- | --------------------------------------------------------- |
+| Chrome (≥49)    | ✅                                      | Full support via `execCommand`                            |
+| Firefox (≥41)   | ✅                                      | Full support via `execCommand`                            |
+| Edge (≥79)      | ✅                                      | Chromium-based                                            |
+| Safari (≥10)    | ❌                                      | **Only** `text/plain` is supported[^1]                    |
+| Opera (≥36)     | ✅                                      | Same as Chrome                                            |
+| IE 11           | ⚠️                                      | Limited support, deprecated                               |
+| Mobile Browsers | ⚠️                                      | Clipboard APIs may be restricted or behave inconsistently |
+
+[^1]: Safari does not support copying rich formats (like HTML, JSON, or RTF) to the clipboard via `document.execCommand('copy')`. Only plain text is reliably supported.
+
+> 💡 For future-proofing, consider using the [Async Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) (`navigator.clipboard.write()`), which supports richer data but requires HTTPS and user gestures.
+
+---
+
+## 📁 Project Structure
+
+```
+write-to-clipboard/
+├── index.html     # Main UI and logic
+└── README.md      # Project documentation
+```
+
+---
+
+## 📦 Deployment
+
+You can host this app on any static site provider:
+
+- [GitHub Pages](https://pages.github.com/)
+- [Netlify](https://www.netlify.com/)
+- [Vercel](https://vercel.com/)
+- Or locally using tools like `live-server` or `http-server`
+
+---
+
+## 🧠 Known Limitations
+
+- Uses the legacy `execCommand('copy')` API, which may eventually be deprecated.
+- Support for custom MIME types varies by browser.
+- Safari and some mobile browsers are limited to plain text copy.
+
+---
+
+## 📄 License
+
+MIT License
+Feel free to use, modify, and share freely.

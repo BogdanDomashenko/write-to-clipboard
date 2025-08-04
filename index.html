@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Write to Clipboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .gradient-bg {
+        background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+      }
+      .card {
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        background-color: rgba(255, 255, 255, 0.75);
+      }
+      .input-field {
+        transition: all 0.3s ease;
+      }
+      .input-field:focus {
+        box-shadow: 0 0 0 3px rgba(110, 142, 251, 0.3);
+      }
+      .btn-copy {
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+      }
+      .btn-copy:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -10px rgba(110, 142, 251, 0.6);
+      }
+      .btn-copy:active {
+        transform: translateY(0);
+      }
+      .toast {
+        animation: fadeIn 0.3s, fadeOut 0.3s 2.7s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+      }
+    </style>
+  </head>
+  <body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <div class="card rounded-xl shadow-2xl p-8 w-full max-w-2xl">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">
+          Write to Clipboard
+        </h1>
+        <p class="text-gray-600">
+          Easily copy formatted data to your clipboard
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <label
+            for="format"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Format</label
+          >
+          <div class="relative">
+            <select
+              id="format"
+              class="input-field w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500"
+            >
+              <option value="text/plain">Plain Text</option>
+              <option value="text/html">HTML</option>
+              <option value="application/rtf">RTF</option>
+              <option value="application/json">JSON</option>
+            </select>
+            <div
+              class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
+            >
+              <i class="fas fa-code text-gray-400"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="data" class="block text-sm font-medium text-gray-700 mb-1"
+            >Data</label
+          >
+          <textarea
+            id="data"
+            rows="6"
+            class="input-field w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500"
+            placeholder="Enter the data you want to copy..."
+          ></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button
+            id="copyBtn"
+            class="btn-copy w-full py-3 px-6 rounded-lg text-white font-semibold flex items-center justify-center space-x-2"
+          >
+            <i class="far fa-copy"></i>
+            <span>Copy to Clipboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      class="fixed bottom-8 left-1/2 transform -translate-x-1/2 hidden"
+    >
+      <div
+        class="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2"
+      >
+        <i class="fas fa-check-circle"></i>
+        <span>Copied to clipboard successfully!</span>
+      </div>
+    </div>
+
+    <script>
+      const writeToClipboard = (format, data) =>
+        new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => {
+            document.removeEventListener('copy', handleCopy);
+            reject(new Error('Copy to clipboard timed out'));
+          }, 5000);
+
+          const handleCopy = (e) => {
+            e.preventDefault();
+            e.clipboardData.setData(format, data);
+            document.removeEventListener('copy', handleCopy);
+            clearTimeout(timeout);
+            resolve(null);
+          };
+
+          document.addEventListener('copy', handleCopy);
+          document.execCommand('copy');
+        });
+
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        const format = document.getElementById('format').value;
+        const data = document.getElementById('data').value;
+
+        if (!data.trim()) {
+          alert('Please enter some data to copy');
+          return;
+        }
+
+        try {
+          await writeToClipboard(format, data);
+
+          // Show success toast
+          const toast = document.getElementById('toast');
+          toast.classList.remove('hidden');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 3000);
+        } catch (err) {
+          alert('Failed to copy to clipboard: ' + err.message);
+        }
+      });
+    </script>
+  </body>
+</html>
